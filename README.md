@@ -12,6 +12,7 @@ A private management website for the Director of Mahi Solar Solution. It contain
 ## How the password works
 
 - The plan content comes from `../docs/DIRECTOR_COMPANY_IMPROVEMENT_PLAN.md`.
+- **Excel files page:** the .xlsx files listed in `../docs/mss-nk/workbooks.json` (paths from the workspace root, each with a title) are read at build time (`scripts/read-workbooks.mjs`) and shipped inside the same encrypted file. The page draws them like Excel: sheet tabs, column letters and row numbers, widths, heights, colours, merged cells, frozen panes, notes, dropdown lists, filters, a name box and formula bar, zoom. It is read only. After an Excel file changes, run `npm run content` and commit `public/plan.enc.json`.
 - At build time it is **encrypted with the portal password**, using PBKDF2 and AES-GCM, into `public/plan.enc.json`.
 - The site contains no readable plan text and no password. The plan can only be decrypted with the right password.
 - After a successful login, the password is saved in `localStorage`, so you stay logged in on that browser.

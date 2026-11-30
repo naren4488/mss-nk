@@ -11,6 +11,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { webcrypto as crypto } from "node:crypto";
 import { gzipSync } from "node:zlib";
+import { readWorkbooks } from "./read-workbooks.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -32,6 +33,8 @@ const planPath = resolve(root, env.PLAN_MD || "../docs/DIRECTOR_COMPANY_IMPROVEM
 const encPath = resolve(root, "public/plan.enc.json");
 // Operations task catalog (moved from the admin app on 7 Nov 2026).
 const tasksPath = resolve(root, env.TASKS_JSON || "../docs/mss-nk/tasks-catalog.json");
+// Excel files shown on the Excel files page (owner 30 Nov 2026); paths relative to the workspace root.
+const workbooksPath = resolve(root, env.WORKBOOKS_JSON || "../docs/mss-nk/workbooks.json");
 
 // On a host (Vercel etc.) the plan markdown and password are not available.
 // Fall back to the committed, already-encrypted plan.
@@ -165,6 +168,7 @@ const plan = {
   updated, leadershipRule, groups, points, loops, failurePatterns, first90, guidance, recommendations,
   rhythm, managerBrings, scorecard, currentOps, done90, departments, gaps, seedSheets, seedPeople,
   tasks: existsSync(tasksPath) ? JSON.parse(readFileSync(tasksPath, "utf8")) : undefined,
+  workbooks: await readWorkbooks(workbooksPath, resolve(root, "..")),
 };
 if (!plan.tasks) console.warn(`Task catalog not found (${tasksPath}); the Tasks page will be empty.`);
 
@@ -191,4 +195,4 @@ writeFileSync(
   resolve(root, "public/plan.enc.json"),
   JSON.stringify({ v: 2, z: "gzip", iterations, salt: b64(salt), iv: b64(iv), data: b64(cipher) }),
 );
-console.log(`plan.enc.json: ${points.length} points, ${recommendations.length} recs, ${departments.length} departments, ${seedPeople.length} people, ${plan.tasks?.departments?.length ?? 0} task departments (from ${planPath})`);
+console.log(`plan.enc.json: ${points.length} points, ${recommendations.length} recs, ${departments.length} departments, ${seedPeople.length} people, ${plan.tasks?.departments?.length ?? 0} task departments, ${plan.workbooks.length} Excel files (from ${planPath})`);

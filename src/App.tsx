@@ -10,6 +10,7 @@ import Sheets from "./pages/Sheets";
 import Rhythm from "./pages/Rhythm";
 import Recommendations from "./pages/Recommendations";
 import Tasks from "./pages/Tasks";
+import Excel from "./pages/Excel";
 
 const PAGES = [
   { id: "dashboard", label: "Dashboard" },
@@ -18,6 +19,7 @@ const PAGES = [
   { id: "org", label: "Departments & People" },
   { id: "tasks", label: "Tasks: who does what" },
   { id: "sheets", label: "Sheets & Data" },
+  { id: "excel", label: "Excel files" },
   { id: "rhythm", label: "Operating Rhythm" },
   { id: "recs", label: "Recommendations" },
 ] as const;
@@ -227,6 +229,7 @@ function Shell({ plan, onLock }: { plan: Plan; onLock: () => void }) {
         {page === "org" && <Org plan={plan} />}
         {page === "tasks" && <Tasks plan={plan} />}
         {page === "sheets" && <Sheets plan={plan} />}
+        {page === "excel" && <Excel plan={plan} />}
         {page === "rhythm" && <Rhythm plan={plan} />}
         {page === "recs" && <Recommendations plan={plan} />}
       </main>

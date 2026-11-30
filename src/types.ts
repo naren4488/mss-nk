@@ -21,6 +21,8 @@ export type Plan = {
   seedPeople?: Record<string, string>[];
   /** Operations task catalog (who does what); see src/tasks.ts. */
   tasks?: import("./tasks").TaskCatalog;
+  /** Excel files shown like Excel (owner 30 Nov 2026); see src/excel.ts. */
+  workbooks?: import("./excel").Workbook[];
 };
 
 export type Row = Record<string, string> & { id: string };

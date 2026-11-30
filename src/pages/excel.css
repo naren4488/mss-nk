@@ -1,0 +1,111 @@
+/* Excel files page (owner 30 Nov 2026): drawn to look like Excel itself. Excel's own colours are used
+   inside the sheet (gridlines, headers, the green selection), so the file looks as it does in Excel. */
+.xl-page { max-width: none; }
+.xl-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.xl-top h1 { margin-bottom: 2px; }
+.xl-book { height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; background: var(--surface); color: var(--text); font: inherit; }
+
+.xl-app {
+  --xl-grid: #e1e1e1; --xl-head: #f3f3f3; --xl-head-line: #c8c8c8; --xl-green: #217346; --xl-green-soft: #d3f0e0;
+  display: flex; flex-direction: column; height: calc(100vh - var(--top-h) - 150px); min-height: 420px;
+  background: #fff; border: 1px solid #c8c8c8; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow);
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #000;
+}
+
+/* name box + fx + formula bar */
+.xl-formula { display: flex; align-items: stretch; height: 30px; border-bottom: 1px solid #d4d4d4; background: #fff; font-size: 13px; flex: none; }
+.xl-namebox { width: 96px; flex: none; display: flex; align-items: center; padding: 0 8px; border-right: 1px solid #d4d4d4; }
+.xl-fx { width: 34px; flex: none; display: flex; align-items: center; justify-content: center; font-style: italic; color: #666; border-right: 1px solid #d4d4d4; font-family: "Times New Roman", serif; }
+.xl-fbar { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xl-notebar { flex: none; padding: 5px 10px; font-size: 12px; background: #ffffe1; border-bottom: 1px solid #e5e0a8; white-space: pre-wrap; max-height: 74px; overflow: auto; }
+
+/* the grid */
+.xl-grid { flex: 1; min-height: 0; overflow: auto; position: relative; outline: none; background: #fff; }
+/* fixed layout needs a set width (given inline: the sum of the file's column widths) */
+.xl-table { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.xl-table th, .xl-table td { padding: 0; }
+.xl-corner { position: sticky; top: 0; left: 0; z-index: 6; background: var(--xl-head); border-right: 1px solid var(--xl-head-line); border-bottom: 1px solid var(--xl-head-line); }
+.xl-colhead {
+  position: sticky; top: 0; z-index: 4; background: var(--xl-head); color: #444; font-weight: 400; font-size: 12px; text-align: center;
+  border-right: 1px solid var(--xl-head-line); border-bottom: 1px solid var(--xl-head-line); height: 22px; overflow: hidden;
+}
+.xl-colhead.frz { z-index: 5; }
+.xl-rowhead {
+  position: sticky; left: 0; z-index: 3; background: var(--xl-head); color: #444; font-weight: 400; font-size: 12px; text-align: center;
+  border-right: 1px solid var(--xl-head-line); border-bottom: 1px solid var(--xl-head-line); vertical-align: middle;
+}
+.xl-rowhead.frz { z-index: 5; }
+.xl-colhead.on, .xl-rowhead.on { background: var(--xl-green-soft); color: var(--xl-green); font-weight: 600; }
+.xl-colhead.on { box-shadow: inset 0 -2px 0 var(--xl-green); }
+.xl-rowhead.on { box-shadow: inset -2px 0 0 var(--xl-green); }
+
+/* Not positioned, so text running on from the left paints over the empty cells' gridlines, as in Excel. */
+.xl-cell {
+  border-right: 1px solid var(--xl-grid); border-bottom: 1px solid var(--xl-grid);
+  vertical-align: bottom; line-height: 1.25; cursor: cell;
+}
+.xl-cell.has-note, .xl-cell.sel, .xl-cell.fhead { position: relative; }
+.xl-cell.frz { position: sticky; z-index: 1; background: #fff; }
+.xl-cell.frz2 { z-index: 2; }
+.xl-cell.frz-edge, .xl-colhead.frz-edge { border-right: 2px solid #9b9b9b; }
+.xl-cell.frz-edge-b, .xl-rowhead.frz-edge-b { border-bottom: 2px solid #9b9b9b; }
+.xl-in { padding: 1px 3px; white-space: pre; overflow: hidden; }
+.xl-cell.wrap .xl-in { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* run-on text stays under the frozen panes (z-index 0 < the frozen cells' 1) */
+.xl-cell.spill .xl-in { overflow: visible; position: relative; z-index: 0; }
+.xl-cell.sel { box-shadow: inset 0 0 0 2px var(--xl-green); }
+.xl-cell.sel::before { content: ""; position: absolute; right: 0; bottom: 0; width: 6px; height: 6px; background: var(--xl-green); border: 1px solid #fff; }
+
+/* notes: Excel's red corner, the yellow note on hover */
+.xl-cell.has-note::after { content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 6px 6px 0; border-color: transparent #d00 transparent transparent; }
+.xl-note-pop {
+  display: none; position: absolute; left: calc(100% + 6px); top: 0; z-index: 30; width: 240px; padding: 6px 8px;
+  background: #ffffe1; border: 1px solid #8a8a8a; box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+  font: 400 12px/1.35 Tahoma, "Segoe UI", Arial, sans-serif; color: #000; text-align: left; white-space: pre-wrap;
+}
+.xl-cell.has-note:hover { z-index: 9; }
+.xl-cell.has-note:hover .xl-note-pop { display: block; }
+
+/* filter buttons on the filter row, the dropdown-list arrow on the picked cell */
+.xl-filter-btn, .xl-list-btn {
+  position: absolute; z-index: 2; width: 17px; height: 17px; padding: 0; font-size: 10px; line-height: 15px; cursor: pointer;
+  background: #f3f3f3; color: #333; border: 1px solid #a6a6a6; border-radius: 2px;
+}
+.xl-filter-btn { right: 2px; bottom: 2px; }
+.xl-filter-btn.on { color: var(--xl-green); border-color: var(--xl-green); }
+.xl-list-btn { right: -19px; bottom: 0; height: 100%; max-height: 22px; z-index: 9; }
+.xl-menu, .xl-filter {
+  position: absolute; top: 100%; left: 0; z-index: 40; min-width: 180px; background: #fff; border: 1px solid #a6a6a6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); font: 400 13px Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #000; text-align: left;
+}
+.xl-menu { list-style: none; margin: 0; padding: 2px 0; max-height: 260px; overflow: auto; }
+.xl-menu li { padding: 3px 10px; white-space: nowrap; }
+.xl-menu li.on, .xl-menu li:hover { background: #cce8ff; }
+.xl-filter { width: 240px; padding: 8px; white-space: normal; }
+.xl-filter-q { width: 100%; height: 26px; border: 1px solid #a6a6a6; padding: 0 6px; font: inherit; margin-bottom: 6px; }
+.xl-filter-list { max-height: 220px; overflow: auto; border: 1px solid #d4d4d4; padding: 4px 6px; }
+.xl-filter-list label { display: flex; gap: 6px; align-items: center; padding: 1px 0; white-space: nowrap; }
+.xl-filter-act { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+.xl-filter-act button { min-width: 64px; height: 26px; border: 1px solid #a6a6a6; background: #f3f3f3; cursor: pointer; font: inherit; }
+.xl-filter-act button:first-child { border-color: var(--xl-green); }
+
+/* sheet tabs, status bar */
+.xl-tabs { flex: none; display: flex; gap: 2px; padding: 0 8px; background: var(--xl-head); border-top: 1px solid #d4d4d4; overflow-x: auto; }
+.xl-tab {
+  flex: none; height: 30px; padding: 0 16px; border: 0; background: transparent; color: #444; font: 400 13px Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  cursor: pointer; border-bottom: 3px solid var(--tab, transparent);
+}
+.xl-tab:hover { background: #e6e6e6; }
+.xl-tab.active { background: #fff; color: var(--xl-green); font-weight: 700; border-bottom: 3px solid var(--xl-green); box-shadow: 1px 0 0 #d4d4d4, -1px 0 0 #d4d4d4; }
+.xl-status { flex: none; display: flex; align-items: center; gap: 14px; height: 26px; padding: 0 10px; background: var(--xl-head); border-top: 1px solid #d4d4d4; font-size: 12px; color: #444; }
+.xl-link { border: 0; background: none; color: var(--xl-green); cursor: pointer; font: inherit; text-decoration: underline; padding: 0; }
+.xl-zoom { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.xl-zoom button { width: 20px; height: 20px; border: 0; background: none; cursor: pointer; font-size: 15px; color: #444; }
+.xl-zoom input { width: 110px; accent-color: var(--xl-green); }
+.xl-zoom-v { width: 38px; text-align: right; }
+
+@media (max-width: 700px) {
+  .xl-app { height: calc(100vh - var(--top-h) - 130px); }
+  .xl-zoom input { width: 70px; }
+  .xl-namebox { width: 64px; }
+}
